@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anaokulu İngilizce Ders Planları</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --primary: #4f46e5;
+    --primary-light: #818cf8;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --accent3: #ef4444;
+    --accent4: #8b5cf6;
+    --text: #1e1b4b;
+    --muted: #6b7280;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(79,70,229,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #a855f7 100%);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 280px; height: 280px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .school-name {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(16px, 3vw, 22px);
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .page-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(26px, 5vw, 42px);
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  /* SEARCH & FILTER */
+  .controls {
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    border-radius: 50px;
+    border: 2px solid #e0e7ff;
+    background: #fff;
+    font-size: 15px;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+    transition: border 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .search-box input:focus { border-color: var(--primary); }
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    pointer-events: none;
+  }
+
+  /* UNIT GRID */
+  .grid-container {
+    max-width: 900px;
+    margin: 28px auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+
+  /* UNIT CARD */
+  .unit-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.22s, box-shadow 0.22s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .unit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(79,70,229,0.18);
+    border-color: var(--primary-light);
+  }
+
+  .card-header {
+    padding: 20px 22px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .unit-emoji {
+    font-size: 38px;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--bg);
+  }
+  .unit-meta { flex: 1; }
+  .unit-number {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-light);
+    margin-bottom: 2px;
+  }
+  .unit-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .unit-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: 0 22px 20px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 10px 10px 0 0;
+    border: none;
+    background: transparent;
+    font-family: 'Figtree', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    margin-bottom: -2px;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-bottom: 2px solid var(--primary);
+  }
+  .tab-btn:not(.active):hover {
+    background: #e0e7ff;
+    color: var(--primary);
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* OBJECTIVES */
+  .obj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .obj-list li {
+    padding: 8px 12px;
+    background: #f5f3ff;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    border-left: 3px solid var(--primary);
+    line-height: 1.4;
+  }
+
+  /* KEYWORDS */
+  .keyword-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .kw-chip {
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+  }
+  .kw-en {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  .kw-tr {
+    background: #fef3c7;
+    color: #92400e;
+    font-style: italic;
+  }
+  .kw-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kw-en-small {
+    font-size: 13px;
+    font-weight: 800;
+    color: #4f46e5;
+  }
+  .kw-tr-small {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+  .word-card {
+    background: #f5f3ff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    border: 1.5px solid #e0e7ff;
+  }
+
+  /* SONGS */
+  .songs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .song-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #fef9e7;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid #fde68a;
+    transition: all 0.18s;
+  }
+  .song-link:hover {
+    background: #fef3c7;
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+  .song-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .song-url {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+  }
+
+  /* NOTE */
+  .note-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: linear-gradient(90deg, #ecfdf5 0%, #d1fae5 100%);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    color: #065f46;
+    line-height: 1.5;
+  }
+
+  /* COLOR SWATCHES */
+  .color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .color-swatch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #f5f3ff;
+    border-radius: 50px;
+    padding: 5px 12px 5px 5px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.12);
+    flex-shrink: 0;
+  }
+
+  /* SEARCH HIDDEN */
+  .unit-card.hidden { display: none; }
+
+  /* NO RESULTS */
+  .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .grid-container { grid-template-columns: 1fr; }
+    header { padding: 28px 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="school-name">🏫 İzmir Buca Avukat İlhan Ege Anaokulu</div>
+  <div class="page-title">İngilizce Ders Planları</div>
+  <div class="subtitle">2025–2026 Öğretim Yılı · 8 Ünite</div>
+</header>
+
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Ünite veya kelime ara…" oninput="doSearch()">
+  </div>
+</div>
+
+<div class="grid-container" id="cardGrid">
+
+  <!-- UNIT 1: GREETINGS -->
+  <div class="unit-card" data-search="greetings selaşma tanışma hello hi good morning merhaba selam günaydın name isim">
+    <div class="card-header">
+      <div class="unit-emoji">👋</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 1</div>
+        <div class="unit-title">Greetings</div>
+        <div class="unit-subtitle">Selamlaşma ve Tanışma · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u1','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u1','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u1','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u1-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Selamlaşma ve tanışma ifadelerini kullanmak</li>
+          <li>What's your name? sorusuna cevap verebilmek</li>
+          <li>How are you? / How old are you? sorularına cevap vermek</li>
+          <li>I am 4/5/6 years old diyebilmek</li>
+        </ul>
+      </div>
+      <div id="u1-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Hello!</span><span class="kw-tr-small">Merhaba</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Hi!</span><span class="kw-tr-small">Selam</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Good morning!</span><span class="kw-tr-small">Günaydın</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Good afternoon!</span><span class="kw-tr-small">İyi öğlenler</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Good evening!</span><span class="kw-tr-small">İyi akşamlar</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Good night!</span><span class="kw-tr-small">İyi geceler</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Good bye!</span><span class="kw-tr-small">Görüşürüz</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">What's your name?</span><span class="kw-tr-small">Adın ne?</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">My name is…</span><span class="kw-tr-small">Benim adım…</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">How are you?</span><span class="kw-tr-small">Nasılsın?</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">How old are you?</span><span class="kw-tr-small">Kaç yaşındasın?</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">I am 6 years old</span><span class="kw-tr-small">Ben 6 yaşındayım</span></div>
+        </div>
+      </div>
+      <div id="u1-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/pqDEwPi7vxg" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/pqDEwPi7vxg</span></a>
+          <a class="song-link" href="https://youtu.be/-0o79IMmAYE" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/-0o79IMmAYE</span></a>
+          <a class="song-link" href="https://youtu.be/STMl4yjPpoM" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/STMl4yjPpoM</span></a>
+          <a class="song-link" href="https://youtu.be/SRyFiVeNjWs" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/SRyFiVeNjWs</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 2: NUMBERS & COLORS -->
+  <div class="unit-card" data-search="numbers colors sayılar renkler one two three four five six seven eight nine ten blue red yellow white black green orange pink brown purple mavi kırmızı sarı beyaz siyah yeşil turuncu pembe kahverengi mor">
+    <div class="card-header">
+      <div class="unit-emoji">🎨</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 2</div>
+        <div class="unit-title">Numbers & Colors</div>
+        <div class="unit-subtitle">Sayılar ve Renkler · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u2','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u2','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u2','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u2-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>1–10 arası sayıları İngilizce söyleyip tanımak</li>
+          <li>Temel renkleri İngilizce söyleyebilmek</li>
+          <li>What's your favourite color? sorusuna cevap vermek</li>
+        </ul>
+      </div>
+      <div id="u2-words" class="tab-panel">
+        <p style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Sayılar</p>
+        <div class="keyword-grid" style="margin-bottom:14px;">
+          <div class="word-card kw-pair"><span class="kw-en-small">0 – Zero</span><span class="kw-tr-small">(ziro)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">1 – One</span><span class="kw-tr-small">(van)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">2 – Two</span><span class="kw-tr-small">(tu)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">3 – Three</span><span class="kw-tr-small">(tiri)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">4 – Four</span><span class="kw-tr-small">(for)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">5 – Five</span><span class="kw-tr-small">(fayf)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">6 – Six</span><span class="kw-tr-small">(siks)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">7 – Seven</span><span class="kw-tr-small">(sevın)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">8 – Eight</span><span class="kw-tr-small">(eyt)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">9 – Nine</span><span class="kw-tr-small">(nayn)</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">10 – Ten</span><span class="kw-tr-small">(ten)</span></div>
+        </div>
+        <p style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Renkler</p>
+        <div class="color-swatches">
+          <div class="color-swatch"><div class="swatch-dot" style="background:#3b82f6;"></div>Blue – Mavi</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#ef4444;"></div>Red – Kırmızı</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#eab308;"></div>Yellow – Sarı</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#f8fafc;border:2px solid #cbd5e1;"></div>White – Beyaz</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#1e1b4b;"></div>Black – Siyah</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#22c55e;"></div>Green – Yeşil</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#f97316;"></div>Orange – Turuncu</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#ec4899;"></div>Pink – Pembe</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#92400e;"></div>Brown – Kahverengi</div>
+          <div class="color-swatch"><div class="swatch-dot" style="background:#7c3aed;"></div>Purple – Mor</div>
+        </div>
+      </div>
+      <div id="u2-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/EvMPRnMHfx8" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/EvMPRnMHfx8</span></a>
+          <a class="song-link" href="https://youtu.be/ybt2jhCQ3lA" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/ybt2jhCQ3lA</span></a>
+          <a class="song-link" href="https://youtu.be/85M1yxIcHpw" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/85M1yxIcHpw</span></a>
+          <a class="song-link" href="https://youtu.be/xNw1SSz18Gg" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/xNw1SSz18Gg</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 3: FAMILY -->
+  <div class="unit-card" data-search="family aile mother father grandfather grandmother brother sister uncle aunt cousin anne baba dede babaanne anneanne erkek kardeş kız kardeş amca dayı teyze hala kuzen">
+    <div class="card-header">
+      <div class="unit-emoji">👨‍👩‍👧‍👦</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 3</div>
+        <div class="unit-title">Family</div>
+        <div class="unit-subtitle">Aile Bireyleri · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u3','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u3','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u3','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u3-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Aile bireylerinin İngilizce isimlerini öğrenmek</li>
+          <li>What's your sister's/brother's name? sorularına cevap vermek</li>
+        </ul>
+      </div>
+      <div id="u3-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Grandfather</span><span class="kw-tr-small">Dede</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Grandmother</span><span class="kw-tr-small">Babaanne / Anneanne</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Father</span><span class="kw-tr-small">Baba</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Mother</span><span class="kw-tr-small">Anne</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Brother</span><span class="kw-tr-small">Erkek kardeş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Sister</span><span class="kw-tr-small">Kız kardeş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Uncle</span><span class="kw-tr-small">Amca / Dayı</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Aunt</span><span class="kw-tr-small">Teyze / Yenge / Hala</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Cousin</span><span class="kw-tr-small">Kuzen</span></div>
+        </div>
+      </div>
+      <div id="u3-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/yDua9ms9_eg" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/yDua9ms9_eg</span></a>
+          <a class="song-link" href="https://youtu.be/FXqPs1IvtNs" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/FXqPs1IvtNs</span></a>
+          <a class="song-link" href="https://youtu.be/G3v28DX-7Dk" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/G3v28DX-7Dk</span></a>
+          <a class="song-link" href="https://youtu.be/NVEzzzia8Yo" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/NVEzzzia8Yo</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 4: ANIMALS -->
+  <div class="unit-card" data-search="animals hayvanlar bee duck butterfly bird bear cow cat chicken crocodile dog dolphin elephant fish frog goat giraffe horse kangaroo lion mouse monkey octopus owl rabbit sheep snake tiger turtle zebra arı ördek kelebek kuş ayı inek kedi tavuk timsah köpek yunus fil balık kurbağa keçi zürafa at kanguru aslan fare maymun ahtapot baykuş tavşan koyun yılan kaplan kaplumbağa">
+    <div class="card-header">
+      <div class="unit-emoji">🦁</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 4</div>
+        <div class="unit-title">Animals</div>
+        <div class="unit-subtitle">Hayvanlar · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u4','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u4','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u4','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u4-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Hayvan isimlerini İngilizce öğrenmek</li>
+          <li>What's your favourite animal? sorusuna cevap vermek</li>
+        </ul>
+      </div>
+      <div id="u4-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Bee (bii)</span><span class="kw-tr-small">Arı</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Duck</span><span class="kw-tr-small">Ördek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Butterfly (batırflay)</span><span class="kw-tr-small">Kelebek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Bird (börd)</span><span class="kw-tr-small">Kuş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Bear (beyır)</span><span class="kw-tr-small">Ayı</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Cow (kaav)</span><span class="kw-tr-small">İnek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Cat (ket)</span><span class="kw-tr-small">Kedi</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Chicken (çikın)</span><span class="kw-tr-small">Tavuk</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Crocodile (krokıdayl)</span><span class="kw-tr-small">Timsah</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Dog</span><span class="kw-tr-small">Köpek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Dolphin (dolfin)</span><span class="kw-tr-small">Yunus</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Elephant (elıfınt)</span><span class="kw-tr-small">Fil</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Fish (fiş)</span><span class="kw-tr-small">Balık</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Frog</span><span class="kw-tr-small">Kurbağa</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Goat (gout)</span><span class="kw-tr-small">Keçi</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Giraffe (cireef)</span><span class="kw-tr-small">Zürafa</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Horse (hors)</span><span class="kw-tr-small">At</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Kangaroo (kenguru)</span><span class="kw-tr-small">Kanguru</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Koala (kuvola)</span><span class="kw-tr-small">Koala</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Lion (layın)</span><span class="kw-tr-small">Aslan</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Mouse (maus)</span><span class="kw-tr-small">Fare</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Monkey (manki)</span><span class="kw-tr-small">Maymun</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Octopus (oktıpus)</span><span class="kw-tr-small">Ahtapot</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Owl (auul)</span><span class="kw-tr-small">Baykuş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Rabbit (rebit)</span><span class="kw-tr-small">Tavşan</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Rooster (ruustır)</span><span class="kw-tr-small">Horoz</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Sheep (şiip)</span><span class="kw-tr-small">Koyun</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Snake (sıneyk)</span><span class="kw-tr-small">Yılan</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Tiger (taygır)</span><span class="kw-tr-small">Kaplan</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Turtle (törtıl)</span><span class="kw-tr-small">Kaplumbağa</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Zebra (zibra)</span><span class="kw-tr-small">Zebra</span></div>
+        </div>
+      </div>
+      <div id="u4-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/MCjhynvMunE" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/MCjhynvMunE</span></a>
+          <a class="song-link" href="https://youtu.be/ZK6NsTHa_Ec" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/ZK6NsTHa_Ec</span></a>
+          <a class="song-link" href="https://youtu.be/N4THWm9rxs4" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/N4THWm9rxs4</span></a>
+          <a class="song-link" href="https://youtu.be/_Wp0vZnR_FM" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/_Wp0vZnR_FM</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 5: PARTS OF BODY -->
+  <div class="unit-card" data-search="body vücut face head mouth nose eye ear cheek eyebrow forehead chin arm leg foot hand knee waist back palm elbow shoulder stomach chest neck finger toe yüz kafa ağız burun göz kulak yanak kaş alın çene kol bacak ayak el diz bel sırt avuç dirsek omuz karın göğüs boyun parmak">
+    <div class="card-header">
+      <div class="unit-emoji">🫀</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 5</div>
+        <div class="unit-title">Parts of Body</div>
+        <div class="unit-subtitle">Vücudumuzun Bölümleri · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u5','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u5','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u5','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u5-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Vücudun bölümlerini İngilizce söyleyebilmek</li>
+          <li>Where is your nose/eye? sorularına cevap vermek</li>
+          <li>Touch your eyes / hands gibi komutları anlayıp uygulamak</li>
+        </ul>
+      </div>
+      <div id="u5-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Face</span><span class="kw-tr-small">Yüz, surat</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Head</span><span class="kw-tr-small">Kafa, baş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Mouth</span><span class="kw-tr-small">Ağız</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Nose</span><span class="kw-tr-small">Burun</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Eye / Eyes</span><span class="kw-tr-small">Göz / Gözler</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Ear / Ears</span><span class="kw-tr-small">Kulak / Kulaklar</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Cheek</span><span class="kw-tr-small">Yanak</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Eyebrow</span><span class="kw-tr-small">Kaş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Forehead</span><span class="kw-tr-small">Alın</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Chin</span><span class="kw-tr-small">Çene</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Arm / Arms</span><span class="kw-tr-small">Kol / Kollar</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Leg / Legs</span><span class="kw-tr-small">Bacak / Bacaklar</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Foot / Feet</span><span class="kw-tr-small">Ayak / Ayaklar</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Hand / Hands</span><span class="kw-tr-small">El / Eller</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Knee</span><span class="kw-tr-small">Diz</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Waist</span><span class="kw-tr-small">Bel</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Back</span><span class="kw-tr-small">Sırt</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Palm</span><span class="kw-tr-small">Avuç</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Elbow</span><span class="kw-tr-small">Dirsek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Shoulder</span><span class="kw-tr-small">Omuz</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Stomach</span><span class="kw-tr-small">Karın</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Chest</span><span class="kw-tr-small">Göğüs</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Neck</span><span class="kw-tr-small">Boyun</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Finger</span><span class="kw-tr-small">Parmak</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Toe</span><span class="kw-tr-small">Ayak parmağı</span></div>
+        </div>
+      </div>
+      <div id="u5-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/SUt8q0EKbms" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/SUt8q0EKbms</span></a>
+          <a class="song-link" href="https://youtu.be/LgNcGJ_XYlw" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/LgNcGJ_XYlw</span></a>
+          <a class="song-link" href="https://youtu.be/ApoHRs-e6L4" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/ApoHRs-e6L4</span></a>
+          <a class="song-link" href="https://youtu.be/T5S8rO3AmWI" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/T5S8rO3AmWI</span></a>
+          <a class="song-link" href="https://youtu.be/E_VcSQn73do" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/E_VcSQn73do</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 6: FEELINGS -->
+  <div class="unit-card" data-search="feelings duygular emotions happy sad angry excited scared hungry thirsty sleepy surprised smile cry silly mutlu üzgün kızgın heyecanlı korkmuş acıkmış susamış uykulu şaşırmış gülmek ağlamak şımarık">
+    <div class="card-header">
+      <div class="unit-emoji">😊</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 6</div>
+        <div class="unit-title">Feelings</div>
+        <div class="unit-subtitle">Duygular · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u6','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u6','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u6','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u6-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Duygu ve hislerin İngilizce karşılıklarını öğrenmek</li>
+          <li>How do you feel today? sorusuna cevap vermek</li>
+          <li>I am happy / I am sad / I am… cümlelerini kurmak</li>
+        </ul>
+      </div>
+      <div id="u6-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Happy 😊</span><span class="kw-tr-small">Mutlu</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Smile 😄</span><span class="kw-tr-small">Gülmek</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Sad 😢</span><span class="kw-tr-small">Üzgün</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Cry 😭</span><span class="kw-tr-small">Ağlamak</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Angry 😡</span><span class="kw-tr-small">Kızgın</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Excited 🤩</span><span class="kw-tr-small">Heyecanlı</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Scared 😨</span><span class="kw-tr-small">Korkmuş</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Silly 😜</span><span class="kw-tr-small">Şımarık</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Hungry 😋</span><span class="kw-tr-small">Acıkmış</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Thirsty 🥤</span><span class="kw-tr-small">Susamış</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Sleepy 😴</span><span class="kw-tr-small">Uykulu</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Surprised 😲</span><span class="kw-tr-small">Şaşırmış</span></div>
+        </div>
+      </div>
+      <div id="u6-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/eMOnyPxE_w8" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/eMOnyPxE_w8</span></a>
+          <a class="song-link" href="https://youtu.be/lQZX1IIAnLw" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/lQZX1IIAnLw</span></a>
+          <a class="song-link" href="https://youtu.be/g04mcPQbm9E" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/g04mcPQbm9E</span></a>
+          <a class="song-link" href="https://youtu.be/teMU8dHLqSI" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/teMU8dHLqSI</span></a>
+          <a class="song-link" href="https://youtu.be/o5jZIswSfSE" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/o5jZIswSfSE</span></a>
+          <a class="song-link" href="https://youtu.be/CTd-6oldmVM" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/CTd-6oldmVM</span></a>
+          <a class="song-link" href="https://youtu.be/AmkGvZAPXtI" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/AmkGvZAPXtI</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 7: SHAPES & PREPOSITIONS -->
+  <div class="unit-card" data-search="shapes prepositions şekiller edatlar square circle rectangle triangle star heart diamond in on under between kare daire dikdörtgen üçgen yıldız kalp pırlanta içinde üzerinde altında arasında">
+    <div class="card-header">
+      <div class="unit-emoji">⭐</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 7</div>
+        <div class="unit-title">Shapes & Prepositions</div>
+        <div class="unit-subtitle">Şekiller ve Edatlar · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u7','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u7','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u7','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u7-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Temel şekilleri İngilizce tanımak</li>
+          <li>in, on, under, between edatlarını öğrenmek</li>
+          <li>Günlük nesnelerin şekillerini benzetmeyi öğrenmek</li>
+          <li>Basit yer ve yön ifadelerini kullanmak</li>
+        </ul>
+      </div>
+      <div id="u7-words" class="tab-panel">
+        <p style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Şekiller</p>
+        <div class="keyword-grid" style="margin-bottom:14px;">
+          <div class="word-card kw-pair"><span class="kw-en-small">Square</span><span class="kw-tr-small">Kare</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Circle</span><span class="kw-tr-small">Daire</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Rectangle</span><span class="kw-tr-small">Dikdörtgen</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Triangle</span><span class="kw-tr-small">Üçgen</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Star</span><span class="kw-tr-small">Yıldız</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Heart</span><span class="kw-tr-small">Kalp</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Diamond</span><span class="kw-tr-small">Pırlanta şekli</span></div>
+        </div>
+        <p style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Edatlar</p>
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">In</span><span class="kw-tr-small">İçinde</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">On</span><span class="kw-tr-small">Üzerinde</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Under</span><span class="kw-tr-small">Altında</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Between</span><span class="kw-tr-small">Arasında</span></div>
+        </div>
+      </div>
+      <div id="u7-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/lcl8uB2AWM0" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/lcl8uB2AWM0</span></a>
+          <a class="song-link" href="https://youtu.be/0B6Ge0FzHG0" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/0B6Ge0FzHG0</span></a>
+          <a class="song-link" href="https://youtu.be/g2jdZ46nK-M" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/g2jdZ46nK-M</span></a>
+          <a class="song-link" href="https://youtu.be/tUdcnQoqRDg" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/tUdcnQoqRDg</span></a>
+          <a class="song-link" href="https://youtu.be/AnoNb2OMQ6s" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/AnoNb2OMQ6s</span></a>
+          <a class="song-link" href="https://youtu.be/DHb4-CCif7U" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/DHb4-CCif7U</span></a>
+          <a class="song-link" href="https://youtu.be/QYerFOnPxu8" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/QYerFOnPxu8</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <!-- UNIT 8: VEHICLES -->
+  <div class="unit-card" data-search="vehicles araçlar car bus train plane airplane bike bicycle boat ship helicopter truck subway ambulance firetruck araba otobüs tren uçak bisiklet tekne gemi kamyon metro ambulans itfaiye">
+    <div class="card-header">
+      <div class="unit-emoji">🚗</div>
+      <div class="unit-meta">
+        <div class="unit-number">Ünite 8</div>
+        <div class="unit-title">Vehicles</div>
+        <div class="unit-subtitle">Araçlar · Haftada 1 gün, 30 dk</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'u8','obj')">🎯 Hedefler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u8','words')">📖 Kelimeler</button>
+        <button class="tab-btn" onclick="switchTab(this,'u8','songs')">🎵 Şarkılar</button>
+      </div>
+      <div id="u8-obj" class="tab-panel active">
+        <ul class="obj-list">
+          <li>Araçların İngilizce isimlerini öğrenmek</li>
+          <li>What is your favourite vehicle? sorusuna cevap vermek</li>
+          <li>Günlük hayatta kullanılan araçları bulmak ve hareketlerini taklit etmek</li>
+        </ul>
+      </div>
+      <div id="u8-words" class="tab-panel">
+        <div class="keyword-grid">
+          <div class="word-card kw-pair"><span class="kw-en-small">Car 🚗</span><span class="kw-tr-small">Araba</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Bus / School Bus 🚌</span><span class="kw-tr-small">Otobüs / Okul otobüsü</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Train 🚂</span><span class="kw-tr-small">Tren</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Plane / Airplane ✈️</span><span class="kw-tr-small">Uçak</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Bike / Bicycle 🚲</span><span class="kw-tr-small">Bisiklet</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Boat ⛵</span><span class="kw-tr-small">Tekne</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Ship 🚢</span><span class="kw-tr-small">Gemi</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Helicopter 🚁</span><span class="kw-tr-small">Helikopter</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Truck 🚛</span><span class="kw-tr-small">Kamyon</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Subway 🚇</span><span class="kw-tr-small">Metro</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Ambulance 🚑</span><span class="kw-tr-small">Ambulans</span></div>
+          <div class="word-card kw-pair"><span class="kw-en-small">Fire Truck 🚒</span><span class="kw-tr-small">İtfaiye</span></div>
+        </div>
+      </div>
+      <div id="u8-songs" class="tab-panel">
+        <div class="songs-list">
+          <a class="song-link" href="https://youtu.be/BdrZWu2dZ4c" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/BdrZWu2dZ4c</span></a>
+          <a class="song-link" href="https://youtu.be/SWSbejC47hk" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/SWSbejC47hk</span></a>
+          <a class="song-link" href="https://youtu.be/O3PoiNME29Q" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/O3PoiNME29Q</span></a>
+          <a class="song-link" href="https://youtu.be/NYMzlJZjXFs" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/NYMzlJZjXFs</span></a>
+          <a class="song-link" href="https://youtu.be/ACDZebcb2R0" target="_blank"><span class="song-icon">▶️</span><span class="song-url">youtu.be/ACDZebcb2R0</span></a>
+        </div>
+      </div>
+      <div class="note-box">💡 Evde öğrenilen şarkı ve kelimeleri çocuğunuza tekrar ettirirseniz harika katkı sağlarsınız!</div>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">Hiç sonuç bulunamadı 🔍</div>
+
+</div>
+
+<script>
+function switchTab(btn, unitId, panelKey) {
+  const card = btn.closest('.unit-card');
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(unitId + '-' + panelKey).classList.add('active');
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.unit-card');
+  let anyVisible = false;
+  cards.forEach(card => {
+    const searchData = (card.dataset.search || '') + ' ' + card.innerText.toLowerCase();
+    if (!q || searchData.includes(q)) {
+      card.classList.remove('hidden');
+      anyVisible = true;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('noResults').style.display = anyVisible ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
